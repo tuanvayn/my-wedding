@@ -62,8 +62,8 @@ export const guest = (() => {
      */
     const showGuestName = () => {
         /**
-         * Make sure "to=" is the last query string.
-         * Ex. ulems.my.id/?id=some-uuid-here&to=name
+         * Đảm bảo tham số "to=" là tham số truy vấn cuối cùng.
+         * Ví dụ: ulems.my.id/?id=some-uuid-here&to=name
          */
         const raw = window.location.search.split('to=');
         let name = null;
@@ -255,10 +255,10 @@ export const guest = (() => {
         const url = new URL('https://calendar.google.com/calendar/render');
         const data = new URLSearchParams({
             action: 'TEMPLATE',
-            text: 'The Wedding of Tuấn tồand Đ Yêu Dấu',
-            dates: `${formatDate('2023-03-15 10:00')}/${formatDate('2023-03-15 11:00')}`,
-            details: 'Với lòng kính trọng, chúng tôi trân trọng mời quý vị đến tham dự lễ cưới của chúng tôi. Cảm ơn quý vị đã quan tâm và chúc phúc, đó là niềm hạnh phúc và vinh dự lớn lao đối với chúng tôi.',
-            location: 'RT 10 RW 02, Desa Pajerukan, Kec. Kalibagor, Kab. Banyumas, Jawa Tengah 53191.',
+            text: 'Lễ thành hôn của Vũ Anh Tuấn và Vũ Thị Điệp',
+            dates: `${formatDate('2027-02-28 13:05')}/${formatDate('2027-02-28 14:05')}`,
+            details: 'Trân trọng kính mời quý vị đến dự lễ thành hôn của Vũ Anh Tuấn và Vũ Thị Điệp. Sự hiện diện và những lời chúc phúc của quý vị là niềm vui và vinh dự lớn lao của chúng tôi.',
+            location: 'Yên Nội',
             ctz: config.get('tz'),
         });
 
@@ -306,10 +306,10 @@ export const guest = (() => {
             document.getElementById('information')?.remove();
         }
 
-        // wait until welcome screen is show.
+        // Chờ đến khi màn hình chào mừng được hiển thị.
         await util.changeOpacity(document.getElementById('welcome'), true);
 
-        // remove loading screen and show welcome screen.
+        // Xóa màn hình tải và hiển thị màn hình chào mừng.
         await util.changeOpacity(document.getElementById('loading'), false).then((el) => el.remove());
     };
 
@@ -350,12 +350,12 @@ export const guest = (() => {
         }
 
         if (token && token.length > 0) {
-            // add 2 progress for config and comment.
-            // before img.load();
+            // Thêm 2 bước tiến trình cho cấu hình và bình luận.
+            // Trước khi img.load();
             progress.add();
             progress.add();
 
-            // if don't have data-src.
+            // Nếu không có thuộc tính data-src.
             if (!img.hasDataSrc()) {
                 img.load();
             }

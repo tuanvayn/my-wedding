@@ -306,7 +306,7 @@ export const gif = (() => {
             });
         }
 
-        // reset if error
+        // Đặt lại khi xảy ra lỗi
         if (ctx.gifs.length === 0) {
             await bootUp(uuid);
         }
@@ -323,7 +323,7 @@ export const gif = (() => {
             return;
         }
 
-        // Don't try to load more if there's no next page token
+        // Không tải thêm nếu không còn mã trang tiếp theo
         if (!ctx.next || ctx.next.length === 0) {
             return;
         }

@@ -127,7 +127,7 @@ export const comment = (() => {
             util.safeInnerHTML(commentIp, `<i class="fa-solid fa-location-dot me-1"></i>${util.escapeHtml(c.ip)} <strong>${util.escapeHtml(result)}</strong>`);
         };
 
-        // Free for commercial and non-commercial use.
+        // Miễn phí cho mục đích thương mại và phi thương mại.
         await request(HTTP_GET, `https://apip.cc/api-json/${c.ip}`)
             .withCache()
             .withRetry()
@@ -194,7 +194,7 @@ export const comment = (() => {
      */
     const show = () => {
 
-        // remove all event listener.
+        // Xóa tất cả trình xử lý sự kiện.
         lastRender.forEach((u) => {
             like.removeListener(u);
         });
@@ -429,7 +429,7 @@ export const comment = (() => {
             util.notify('Name cannot be empty.').warning();
 
             if (id) {
-                // scroll to form.
+                // Cuộn đến biểu mẫu.
                 name.scrollIntoView({ block: 'center' });
             }
             return;
@@ -666,12 +666,16 @@ export const comment = (() => {
      * @returns {void}
      */
     const init = () => {
+        comments = document.getElementById('comments');
+        if (!comments || !document.getElementById('pagination')) {
+            return;
+        }
+
         gif.init();
         like.init();
         card.init();
         pagination.init();
 
-        comments = document.getElementById('comments');
         comments.addEventListener('undangan.comment.show', show);
 
         owns = storage('owns');
